@@ -1,0 +1,16 @@
+name: ipa
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p Payload/App.app
+          xcrun -sdk iphoneos swiftc -target arm64-apple-ios14.0 -parse-as-library main.swift -o Payload/App.app/App
+          cp Info.plist index.html Payload/App.app/
+          zip -r App.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: App
+          path: App.ipa
