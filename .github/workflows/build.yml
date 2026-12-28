@@ -9,6 +9,9 @@ jobs:
           mkdir -p Payload/App.app
           xcrun -sdk iphoneos swiftc -target arm64-apple-ios14.0 -parse-as-library main.swift -o Payload/App.app/App
           cp Info.plist index.html Payload/App.app/
+          sips -z 120 120 icon.png --out Payload/App.app/AppIcon60x60@2x.png
+          sips -z 180 180 icon.png --out Payload/App.app/AppIcon60x60@3x.png
+          sips -z 152 152 icon.png --out "Payload/App.app/AppIcon76x76@2x~ipad.png"
           zip -r App.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
